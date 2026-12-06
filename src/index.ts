@@ -1,5 +1,3 @@
-import { fail } from "node:assert";
-
 export * from "./func.js";
 export * from "./guard.js";
 export * from "./keys.js";
@@ -30,7 +28,7 @@ export * from "./types.js";
  * @param value - The value to validate against never.
  */
 export function unreachable(_: never, message?: string): never {
-  fail(message ?? "unreachable code reached!");
+  throw new Error(message ?? "unreachable code reached!");
 }
 
 /**
